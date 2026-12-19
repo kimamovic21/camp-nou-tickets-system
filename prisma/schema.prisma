@@ -1,0 +1,121 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Competition {
+  LEAGUE
+  CHAMPIONS_LEAGUE
+  CUP
+  SUPERCUP
+  OTHERS
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String
+  password  String
+  role      Role       @default(USER)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  orders    Order[]
+
+  @@index([email])
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model Match {
+  id              String          @id @default(cuid())
+  homeTeam        String
+  awayTeam        String
+  date            DateTime
+  status          MatchStatus     @default(UPCOMING)
+  startTime       DateTime
+  endTime         DateTime?
+  competition     Competition     @default(LEAGUE)
+  stadiumSections StadiumSection[]
+  orders          Order[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([date])
+  @@index([status])
+}
+
+enum MatchStatus {
+  UPCOMING
+  ACTIVE
+  FINISHED
+  CANCELLED
+}
+
+model StadiumSection {
+  id              String   @id @default(cuid())
+  name            String   // South, North, West, East + Regular/VIP
+  category        String   // Cat1Premium, Cat1Superior, Cat1, Cat2, Cat3
+  totalCapacity   Int      // Current editable capacity
+  originalCapacity Int     // Original capacity for calculating max edit limit
+  soldTickets     Int      @default(0)
+  pricePerTicket  Float
+  match           Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  matchId         String
+  orderItems      OrderItem[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([matchId, name])
+  @@index([matchId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          String
+  match           Match       @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  matchId         String
+  orderItems      OrderItem[]
+  totalPrice      Float
+  status          OrderStatus @default(COMPLETED)
+  paymentMethod   String      @default("CREDIT_CARD")
+  paymentStatus   String      @default("PAID")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([matchId])
+  @@index([createdAt])
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+model OrderItem {
+  id              String          @id @default(cuid())
+  order           Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId         String
+  section         StadiumSection  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sectionId       String
+  quantity        Int
+  pricePerTicket  Float
+  subtotal        Float
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([orderId])
+  @@index([sectionId])
+}
