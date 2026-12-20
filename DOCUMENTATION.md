@@ -1,73 +1,90 @@
-# 📚 Project Documentation Summary
+# 📚 Project Documentation Guide
 
-## 🎯 Kreirani Fajlovi - Pregled
+## 🎯 Created Files Overview
 
-### Root Level Dokumentacija
+### Root Level Documentation
 
 #### 1. **SKILLS.md** ⭐
-Komprehenzivna dokumentacija svih mogućnosti aplikacije:
-- 🎯 Core Features (7 kategorija)
-- 🛠️ Technical Stack detalji
-- 📁 Projekta struktura
+Comprehensive documentation of all application capabilities:
+- 🎯 Core Features (7 categories)
+- 🛠️ Technical Stack details
+- 📁 Project structure
 - 🔐 Security features
 - 📋 API endpoints reference
 - 👥 Admin & User capabilities
-- 🎨 UI komponente
+- 🎨 UI components
 - 🐛 Common issues & solutions
 
-**Koristi se za**: Novcima korisnicima i developerima da razumeju šta aplikacija radi
+**Used by**: New users and developers to understand what the application does
 
-#### 2. **.env.example**
-Template za environment variables:
-- 🔑 NextAuth konfiguracija
-- 🗄️ Database konekcija
+#### 2. **screenshots/ Folder** 📸
+Visual documentation of the application through 12 comprehensive screenshots:
+- 📸 Login and registration flows
+- 📸 Admin match management interface
+- 📸 User ticket purchasing process
+- 📸 Payment checkout and order history
+- 📸 Stadium visualization and seat selection
+- 📸 Light and dark theme examples
+- 📸 Responsive design examples
+
+**Purpose**: If the application encounters any issues or doesn't display correctly, you can reference these screenshots to understand how the application should look and function. These serve as a visual backup when the application is not running.
+
+**Used by**: Troubleshooting, understanding UI/UX flow, documentation, visual reference
+
+#### 3. **.env.example**
+Template for environment variables:
+- 🔑 NextAuth configuration
+- 🗄️ Database connection
 - 📧 Email setup
 - 🔌 OAuth providers
-- 💳 Treće strane servise
+- 💳 Third-party services
 - 🚩 Feature flags
 
-**Koristi se za**: Lokalni development setup
+**Used by**: Local development setup
 
 ---
 
-### GitHub Konfiguracija (`.github/`)
+### GitHub Configuration (`.github/`)
 
-#### 📄 Dokumentacioni Fajlovi
+#### 📄 Documentation Files
 
-| Fajl | Svrha | Za koga |
-|------|-------|---------|
-| **README.md** | 📚 Kompletan guide za GitHub config | Svi |
-| **copilot-instructions.md** | 🤖 AI guidelines za Copilot | Developers + Copilot |
-| **CODE_OF_CONDUCT.md** | 📜 Pravila ponašanja | Svi učesnici |
-| **CONTRIBUTING.md** | 🤝 Vodiči za doprinos | Novi kontributori |
-| **ISSUE_TEMPLATE.md** | 🐛 Templates za issues | Issue reporters |
-| **pull_request_template.md** | 📝 PR struktura | PR autori |
+| File | Purpose | Audience |
+|------|---------|----------|
+| **README.md** | 📚 Complete GitHub config guide | Everyone |
+| **copilot-instructions.md** | 🤖 AI guidelines for Copilot | Developers + Copilot |
+| **CODE_OF_CONDUCT.md** | 📜 Code of conduct rules | All contributors |
+| **CONTRIBUTING.md** | 🤝 Contribution guidelines | New contributors |
+| **ISSUE_TEMPLATE.md** | 🐛 Templates for issues | Issue reporters |
+| **pull_request_template.md** | 📝 PR structure | PR authors |
 
 #### ⚙️ GitHub Actions Workflows
 
-| Fajl | Trigger | Action |
+| File | Trigger | Action |
 |------|---------|--------|
-| **workflows/test.yml** | Push/PR | Pokreće testove sa PostgreSQL |
+| **workflows/test.yml** | Push/PR | Runs tests with PostgreSQL |
 | **workflows/lint.yml** | Push/PR | ESLint + Type checking |
-| **workflows/build.yml** | Push/PR | Verifikuje Next.js build |
+| **workflows/build.yml** | Push/PR | Verifies Next.js build |
 
 ---
 
-## 📊 Struktura Fajlova
+## 📊 File Structure
 
 ```
 camp-nou-tickets-system/
-├── SKILLS.md                           # ⭐ Main skills dokumentacija
+├── SKILLS.md                           # ⭐ Main skills documentation
+├── DOCUMENTATION.md                    # 📖 This file
+├── README.md                           # 🏠 Project overview
 ├── .env.example                        # 🔑 Environment template
+├── screenshots/                        # 📸 Application screenshots (12 images)
 ├── .github/
 │   ├── README.md                      # 📚 GitHub config guide
 │   ├── copilot-instructions.md        # 🤖 AI guidelines
-│   ├── CODE_OF_CONDUCT.md             # 📜 Ponašanje pravila
-│   ├── CONTRIBUTING.md                # 🤝 Doprinos vodiči
+│   ├── CODE_OF_CONDUCT.md             # 📜 Conduct rules
+│   ├── CONTRIBUTING.md                # 🤝 Contribution guide
 │   ├── ISSUE_TEMPLATE.md              # 🐛 Issue templates
 │   ├── pull_request_template.md       # 📝 PR template
 │   └── workflows/
-│       ├── README.md                  # Workflows dokumentacija
+│       ├── README.md                  # Workflows documentation
 │       ├── test.yml                   # ✅ Test workflow
 │       ├── lint.yml                   # 🧹 Lint workflow
 │       └── build.yml                  # 🏗️ Build workflow
@@ -75,55 +92,55 @@ camp-nou-tickets-system/
 
 ---
 
-## 🚀 Kako Koristiti Fajlove
+## 🚀 How to Use Files
 
-### Za Lokalni Development
+### For Local Development
 
-1. **Kopirati `.env.example` u `.env`:**
+1. **Copy `.env.example` to `.env`:**
    ```bash
    cp .env.example .env
    ```
 
-2. **Popuniti vrednosti u `.env`** sa tvojim konfiguracijom
+2. **Fill in values in `.env`** with your configuration
 
-3. **Pročitati `.github/copilot-instructions.md`** za code style
+3. **Read `.github/copilot-instructions.md`** for code style
 
-4. **Proveriti `SKILLS.md`** za feature reference
+4. **Check `SKILLS.md`** for feature reference
 
-### Za GitHub
+### For GitHub
 
-1. **Novcim kontributori čitaju** `.github/CONTRIBUTING.md`
+1. **New contributors read** `.github/CONTRIBUTING.md`
 
-2. **Posleduju** `.github/CODE_OF_CONDUCT.md`
+2. **Follow** `.github/CODE_OF_CONDUCT.md`
 
-3. **Koriste** `pull_request_template.md` za PRs
+3. **Use** `pull_request_template.md` for PRs
 
-4. **Koriste** `ISSUE_TEMPLATE.md` za issues
+4. **Use** `ISSUE_TEMPLATE.md` for issues
 
-5. **GitHub Actions** automatski pokreću workflows
+5. **GitHub Actions** automatically runs workflows
 
-### Za AI/Copilot
+### For AI/Copilot
 
-1. **Koristi** `.github/copilot-instructions.md` za guidance
-2. **Referenciraj** `SKILLS.md` za feature detalje
-3. **Posleduj** `CODE_OF_CONDUCT.md` za etiku
+1. **Use** `.github/copilot-instructions.md` for guidance
+2. **Reference** `SKILLS.md` for feature details
+3. **Follow** `CODE_OF_CONDUCT.md` for ethics
 
 ---
 
-## ✨ Ključne Karakteristike Dokumentacije
+## ✨ Key Documentation Features
 
 ### 📝 SKILLS.md
-- ✅ Kompletna features lista
-- ✅ Technical stack detalji
+- ✅ Complete features list
+- ✅ Technical stack details
 - ✅ API endpoint reference
-- ✅ Project struktura
-- ✅ Security informacije
+- ✅ Project structure
+- ✅ Security information
 - ✅ Troubleshooting guide
 - ✅ Common issues & solutions
 
-### 🔧 GitHub Config Fajlovi
-- ✅ Automatski PR templates
-- ✅ Issue templates sa guidance
+### 🔧 GitHub Config Files
+- ✅ Automatic PR templates
+- ✅ Issue templates with guidance
 - ✅ CI/CD workflows
 - ✅ Contributor guidelines
 - ✅ Code of Conduct
@@ -140,57 +157,63 @@ camp-nou-tickets-system/
 
 ---
 
-## 🎓 Koja Fajla Čitati Za Šta?
+## 🎓 Which File to Read For What?
 
-| Pitanje | Fajl |
-|---------|------|
-| "Šta sve može ova aplikacija?" | `SKILLS.md` |
-| "Kako da počnem s razvojem?" | `.github/CONTRIBUTING.md` |
-| "Kako da napravim PR?" | `.github/pull_request_template.md` |
-| "Koji su code standardsi?" | `.github/copilot-instructions.md` |
-| "Šta je API struktura?" | `SKILLS.md` → API Endpoints |
-| "Kako da izveštavam bug?" | `.github/ISSUE_TEMPLATE.md` |
-| "Koja je ponašanja pravila?" | `.github/CODE_OF_CONDUCT.md` |
-| "Kako se setuje `.env`?" | `.env.example` |
-
----
-
-## 🔄 Automatizacija (GitHub Actions)
-
-Svaki put kada:
-- **Push-uješ** na `main` ili `develop`
-- **Otvoriš** pull request
-
-Automatski se:
-1. ✅ Pokreće test.yml → Testovi
-2. 🧹 Pokreće lint.yml → ESLint + TypeScript
-3. 🏗️ Pokreće build.yml → Next.js build
+| Question | File |
+|----------|------|
+| "What can this application do?" | `SKILLS.md` |
+| "How do I start developing?" | `.github/CONTRIBUTING.md` |
+| "How do I make a PR?" | `.github/pull_request_template.md` |
+| "What are the code standards?" | `.github/copilot-instructions.md` |
+| "What is the API structure?" | `SKILLS.md` → API Endpoints |
+| "How do I report a bug?" | `.github/ISSUE_TEMPLATE.md` |
+| "What is the code of conduct?" | `.github/CODE_OF_CONDUCT.md` |
+| "How do I set up `.env`?" | `.env.example` |
+| "Project overview?" | `README.md` |
+| "How should the app look?" | `screenshots/` → Browse all screenshots |
+| "Application broke, what should it look like?" | `screenshots/` → Visual reference |
 
 ---
 
-## 📌 Važne Napomene
+## 🔄 Automation (GitHub Actions)
 
-### Za Developers
-- Kopiraj `.env.example` → `.env` pre nego što počneš
-- Čitaj `.github/copilot-instructions.md` za best practices
-- Posleduj `.github/CODE_OF_CONDUCT.md`
+Every time you:
+- **Push** to `main` or `develop`
+- **Open** a pull request
 
-### Za Contributors
-- Pre prvog PR-a, pročitaj `.github/CONTRIBUTING.md`
-- Koristi `pull_request_template.md` za strukturiran PR
-- Prosledi sve GitHub Actions provere
-
-### Za Maintainers
-- Koristi issue templates za consistency
-- Referenciraj `CODE_OF_CONDUCT.md` ako treba
-- Monitoriraj GitHub Actions za CI/CD issues
+Automatically:
+1. ✅ Runs test.yml → Tests
+2. 🧹 Runs lint.yml → ESLint + TypeScript
+3. 🏗️ Runs build.yml → Next.js build
 
 ---
 
-## 🎯 Checklist - Šta Je Urađeno
+## 📌 Important Notes
 
-- [x] ✅ **SKILLS.md** - Kompletna features dokumentacija
+### For Developers
+- Copy `.env.example` → `.env` before starting
+- Read `.github/copilot-instructions.md` for best practices
+- Follow `.github/CODE_OF_CONDUCT.md`
+
+### For Contributors
+- Read `.github/CONTRIBUTING.md` before first PR
+- Use `pull_request_template.md` for structured PRs
+- Ensure all GitHub Actions checks pass
+
+### For Maintainers
+- Use issue templates for consistency
+- Reference `CODE_OF_CONDUCT.md` when needed
+- Monitor GitHub Actions for CI/CD issues
+
+---
+
+## 🎯 Checklist - What Was Done
+
+- [x] ✅ **SKILLS.md** - Complete features documentation
+- [x] ✅ **screenshots/** - Visual documentation (12 screenshots)
 - [x] ✅ **.env.example** - Environment template
+- [x] ✅ **DOCUMENTATION.md** - Documentation guide (THIS FILE)
+- [x] ✅ **README.md** - Project overview
 - [x] ✅ **.github/README.md** - GitHub config overview
 - [x] ✅ **.github/copilot-instructions.md** - AI guidelines
 - [x] ✅ **.github/CODE_OF_CONDUCT.md** - Community rules
@@ -204,19 +227,20 @@ Automatski se:
 
 ---
 
-## 🌟 Sledeći Koraci
+## 🌟 Next Steps (Optional)
 
-Opciono, mogu dodati još:
-- 📖 **ARCHITECTURE.md** - Detaljni system architecture
-- 🧪 **TESTING.md** - Detaljni testing guide
+Optionally, can be added:
+- 📖 **ARCHITECTURE.md** - Detailed system architecture
+- 🧪 **TESTING.md** - Detailed testing guide
 - 🔒 **SECURITY.md** - Security best practices
-- 📊 **API.md** - Detaljniji API dokumentacija
+- 📊 **API.md** - Detailed API documentation
 - 🚀 **DEPLOYMENT.md** - Production deployment guide
 
-Javi ako trebaš bilo šta od ovoga! 🚀
+Let me know if you need any of these! 🚀
 
 ---
 
-**Kreirano**: December 19, 2026  
-**Status**: ✅ Gotovo  
-**Version**: 1.0
+**Created**: December 20, 2026  
+**Status**: ✅ Complete  
+**Version**: 1.0  
+**Language**: English

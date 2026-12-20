@@ -1,5 +1,54 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+# Camp Nou Tickets System 🎫
+
+A complete ticket booking system for FC Barcelona's Camp Nou stadium built with **Next.js 16**, **PostgreSQL**, **Prisma**, and **Stripe**.
+
+🌐 **Live Demo**: [https://camp-nou-tickets-system.vercel.app/](https://camp-nou-tickets-system.vercel.app/)
+
+## Overview
+
+**Camp Nou Tickets** is a full-stack web application that enables:
+
+- **Admin Users**: Create, read, update, and delete matches with stadium section management
+- **Regular Users**: Browse matches, select seats from an interactive 2D stadium map, and purchase tickets via Stripe checkout
+- **Stadium Management**: Fixed 105,000 capacity distributed across 4 tribunes (South, North, West, East) with both regular and VIP sections
+- **Order Management**: Complete order history and payment tracking
+
+### Key Features
+- 🔐 Role-based authentication (Admin & User) with NextAuth
+- 📊 Full CRUD operations for matches with cascading deletes
+- 🎪 Interactive 2D stadium visualization with seat selection
+- 💳 Stripe payment integration for secure transactions
+- 🌙 Dark/Light theme support with Tailwind CSS
+- 📱 Responsive design for all devices
+- 🗄️ PostgreSQL database with Prisma ORM
+- ✅ Type-safe TypeScript throughout
+
+## Screenshots
+
+The `/screenshots` folder contains a comprehensive visual documentation of the application's features and UI. If the application encounters any issues or doesn't display correctly, you can reference these screenshots to understand how the application should look and function:
+
+- **12 screenshots** documenting the entire user journey
+- Login and registration flows
+- Admin match management interface
+- User ticket purchasing process
+- Payment checkout and order history
+- Stadium visualization and seat selection
+- Light and dark theme examples
+
+Browse the `screenshots/` folder to see the application in action! 📸
+
+## Technology Stack
+
+- **Framework**: Next.js 16 with Turbopack
+- **Language**: TypeScript
+- **Database**: PostgreSQL with Prisma
+- **Authentication**: NextAuth.js
+- **Payments**: Stripe
+- **Styling**: Tailwind CSS
+- **Validation**: Zod
+
 ## Getting Started
 
 First, run the development server:

@@ -43,8 +43,14 @@ export default function Home() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-900 dark:from-blue-900 dark:to-gray-900 flex items-center justify-center">
-        <div className="text-center">
+      <div 
+        className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed"
+        style={{
+          backgroundImage: 'url(/images/camp-nou.jpg)',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60 dark:bg-black/70 pointer-events-none"></div>
+        <div className="text-center relative z-10">
           <h1 className="text-5xl font-bold text-white mb-4">Camp Nou Tickets</h1>
           <p className="text-2xl text-blue-100 mb-8">
             FC Barcelona Ticket Booking System
